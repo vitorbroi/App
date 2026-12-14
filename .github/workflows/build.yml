@@ -13,7 +13,7 @@ jobs:
       - name: Descompactar o fonte
         run: |
           mkdir src
-          unzip -q ./*.zip -d src
+          unzip -q "$(ls *.zip | sort -V | tail -1)" -d src
           ls src
 
       - uses: actions/setup-java@v4

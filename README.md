@@ -28,8 +28,8 @@ Achou um erro ou tem ideia? Abra uma [issue](../../issues) com o modelo do celul
 Relógio em 10 formatos e bateria em 10 formatos, com cor, tamanho, espessura e fundo ajustáveis. Veja o [CHANGELOG](CHANGELOG.md).
 
 ## Uso de IA (transparência)
-Este app foi **desenvolvido com ajuda de inteligência artificial**: o código das versões foi escrito pelo Claude (Anthropic) a partir das ideias e pedidos do autor, que direciona o projeto, instala e testa no celular.
-Isso significa que pode haver bugs que ninguém revisou linha por linha. Revise o código antes de confiar nele e leia as permissões abaixo. Contribuições e correções são bem-vindas.
+Este app foi **desenvolvido com ajuda de inteligência artificial**: o código das versões foi escrito com ajuda do Claude (Anthropic) a partir das ideias e pedidos do autor, que direciona o projeto, instala e testa no celular.
+Isso significa que pode haver bugs. Revise o código antes de confiar nele e leia as permissões abaixo. Contribuições e correções são bem-vindas.
 
 ## Permissões especiais
 - Acesso a notificações: selos, texto sob o favorito e widget de mídia
@@ -48,12 +48,6 @@ scripts/    atualizar_readme.py (monta a tabela de downloads)
 .github/workflows/   build.yml (gera o APK) e indice.yml (atualiza a tabela)
 CHANGELOG.md
 ```
-**Para lançar uma versão nova:**
-1. Coloque o zip em `fontes/` com o nome `OndaLauncher-X.Y-fonte.zip` e faça o commit.
-2. A Action pega o zip de **maior versão** (4.10 vem depois de 4.9), compila, guarda o APK em `apk/`, atualiza a tabela acima e publica também em [Releases](../../releases) com a tag `vX.Y`.
-
-Lembre de subir `versionCode` e `versionName` em `app/build.gradle` dentro do zip.
-Quer deixar um APK antigo disponível? Coloque em `apk/` com o nome `OndaLauncher-X.Y.apk`; a tabela se atualiza sozinha.
 
 ## Compilar localmente
 Extraia o zip mais recente de `fontes/`, abra a pasta `OndaLauncher3` no Android Studio e use Build > Build APK(s).

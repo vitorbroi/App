@@ -13,8 +13,10 @@ Toque no link, baixe e abra o arquivo para instalar. O Android vai pedir para pe
 
 | Versão | APK (toque para baixar) | Tamanho | Código-fonte |
 |:--|:--|:--|:--|
-| **4.0** | [📲 OndaLauncher-4.0.apk](apk/OndaLauncher-4.0.apk?raw=true) | 0.1 MB | [zip](fontes/OndaLauncher-4.0-fonte.zip) |
+| **4.0** | [📲 OndaLauncher-4.0.apk](apk/OndaLauncher-4.0.apk?raw=true) | 0.2 MB | [zip](fontes/OndaLauncher-4.0-fonte.zip) |
+| **3.9** | — | — | [zip](fontes/OndaLauncher-3.9-fonte.zip) |
 | **3.8** | — | — | [zip](fontes/OndaLauncher-3.8-fonte.zip) |
+| **3.7** | — | — | [zip](fontes/OndaLauncher-3.7-fonte.zip) |
 <!-- APKS:FIM -->
 
 **Como instalar:** baixe o APK pelo celular, toque no arquivo e permita instalar de fontes desconhecidas. Depois abra o Onda e defina como launcher padrão.

@@ -1,0 +1,73 @@
+name: Gerar APK
+
+# Roda quando você sobe um zip novo em fontes/ (ou manualmente na aba Actions).
+on:
+  push:
+    branches: [main]
+    paths: ['fontes/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # guardar o APK em apk/ e publicar em Releases
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Escolher o zip de maior versão
+        id: ver
+        run: |
+          zip=$(ls fontes/OndaLauncher-*-fonte.zip 2>/dev/null | awk -F/ '{print $NF" "$0}' | sort -V | tail -1 | cut -d' ' -f2)
+          [ -n "$zip" ] || { echo "::error::Nenhum zip em fontes/ (nome: OndaLauncher-X.Y-fonte.zip)"; exit 1; }
+          ver=$(basename "$zip" | sed -E 's/OndaLauncher-(.*)-fonte\.zip/\1/')
+          echo "zip=$zip" >> "$GITHUB_OUTPUT"
+          echo "ver=$ver" >> "$GITHUB_OUTPUT"
+          echo "Usando $zip (versão $ver)"
+
+      - name: Extrair
+        run: |
+          mkdir src
+          unzip -q "${{ steps.ver.outputs.zip }}" -d src
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.2'
+
+      - name: Compilar (debug)
+        run: |
+          dir=$(dirname "$(find src -name settings.gradle | head -1)")
+          cd "$dir"
+          gradle assembleDebug --no-daemon
+          mkdir -p "$GITHUB_WORKSPACE/apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/apk/OndaLauncher-${{ steps.ver.outputs.ver }}.apk"
+
+      - name: Guardar o APK em apk/ e atualizar o README
+        run: |
+          python3 scripts/atualizar_readme.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apk README.md
+          git diff --cached --quiet || git commit -m "APK ${{ steps.ver.outputs.ver }}"
+          git push
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OndaLauncher-${{ steps.ver.outputs.ver }}
+          path: apk/OndaLauncher-${{ steps.ver.outputs.ver }}.apk
+
+      - name: Publicar em Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.ver }}
+          name: Onda Launcher ${{ steps.ver.outputs.ver }}
+          files: apk/OndaLauncher-${{ steps.ver.outputs.ver }}.apk
+          body: |
+            APK de teste (debug) do Onda Launcher ${{ steps.ver.outputs.ver }}.
+            Feito com ajuda de IA. Veja o README e o CHANGELOG.

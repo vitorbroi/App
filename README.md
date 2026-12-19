@@ -7,12 +7,13 @@ Launcher Android minimalista em lista, no estilo do Niagara. Código próprio, *
 ## Baixar e testar
 
 <!-- APKS:INICIO -->
-### [📲 Baixar o APK mais recente: versão 4.3](apk/OndaLauncher-4.3.apk?raw=true)
+### [📲 Baixar o APK mais recente: versão 4.4](apk/OndaLauncher-4.4.apk?raw=true)
 
 Toque no link, baixe e abra o arquivo para instalar. O Android vai pedir para permitir instalar de fontes desconhecidas.
 
 | Versão | APK (toque para baixar) | Tamanho | Código-fonte |
 |:--|:--|:--|:--|
+| **4.4** | [📲 OndaLauncher-4.4.apk](apk/OndaLauncher-4.4.apk?raw=true) | 0.2 MB | [zip](fontes/OndaLauncher-4.4-fonte.zip) |
 | **4.3** | [📲 OndaLauncher-4.3.apk](apk/OndaLauncher-4.3.apk?raw=true) | 0.2 MB | [zip](fontes/OndaLauncher-4.3-fonte.zip) |
 | **4.1** | [📲 OndaLauncher-4.1.apk](apk/OndaLauncher-4.1.apk?raw=true) | 0.2 MB | [zip](fontes/OndaLauncher-4.1-fonte.zip) |
 | **4.0** | [📲 OndaLauncher-4.0.apk](apk/OndaLauncher-4.0.apk?raw=true) | 0.2 MB | [zip](fontes/OndaLauncher-4.0-fonte.zip) |
